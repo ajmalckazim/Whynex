@@ -9,8 +9,7 @@
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
   /* ──────────────────────────────────────────────────────────
-     1. SMOOTH LUXURY PRELOADER
-     (Reference: WHYNEX smooth loader)
+     1. KINETIC FUTURISTIC PRELOADER
      ────────────────────────────────────────────────────────── */
   function initPreloader() {
     if (isReducedMotion) return;
@@ -21,22 +20,23 @@
       preloader.id = 'px-preloader';
       preloader.setAttribute('aria-hidden', 'true');
       preloader.innerHTML = `
-        <div class="px-loader-horizon">
-          <div class="px-loader-node"></div>
-        </div>
         <div class="px-loader-content">
-          <h1 class="px-loader-title">WHYNEX</h1>
-          <div class="px-loader-sub">— Flowing with the Future —</div>
-          <div class="px-loader-bar">
-            <div class="px-loader-bar-inner"></div>
+          <div class="px-loader-title" aria-label="WHYNEX">
+            <span class="px-loader-char" style="--i:0">W</span>
+            <span class="px-loader-char" style="--i:1">H</span>
+            <span class="px-loader-char" style="--i:2">Y</span>
+            <span class="px-loader-char" style="--i:3">N</span>
+            <span class="px-loader-char" style="--i:4">E</span>
+            <span class="px-loader-char" style="--i:5">X</span>
           </div>
+          <div class="px-loader-sub">Flowing with the Future</div>
         </div>
       `;
       document.body.appendChild(preloader);
     }
 
     const startTime = Date.now();
-    const MIN_DISPLAY_TIME = 900; // ensures smooth, premium branded transition
+    const MIN_DISPLAY_TIME = 950; // ensures smooth, kinetic branded reveal
 
     const dismissPreloader = () => {
       if (!preloader || preloader.classList.contains('loaded')) return;
@@ -261,7 +261,6 @@
      ────────────────────────────────────────────────────────── */
   function initAll() {
     initPreloader();
-    initCursor();
     init3DTilt();
     initMagneticButtons();
     initScrollReveals();

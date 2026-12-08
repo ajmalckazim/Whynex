@@ -1,0 +1,172 @@
+/* ═══════════════════════════════════════════════════════════════
+   WHYNEX — MINIMAL OUTLINE WRITE & TYPING TEXT ANIMATION
+   Plain black background · Baby Blue & Light Blue gradient sweep
+   ═══════════════════════════════════════════════════════════════ */
+
+#whynex-showcase.solutions-banner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  padding: 84px 24px;
+  overflow: hidden;
+  text-align: center;
+  background: #0B0F15 !important;
+  animation: none !important;
+  border-top: 1px solid rgba(116, 144, 200, 0.08);
+  border-bottom: 1px solid rgba(116, 144, 200, 0.08);
+}
+
+/* Ensure no legacy horizontal lines or extra pseudo elements */
+#whynex-showcase.solutions-banner::before,
+#whynex-showcase.solutions-banner::after {
+  display: none !important;
+  content: none !important;
+}
+
+#whynex-showcase .solutions-banner-content {
+  position: relative;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  animation: none !important;
+}
+
+/* Visually hidden accessible H2 paired with crisp vector typography */
+.whynex-sr-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.whynex-svg-wrap {
+  position: relative;
+  width: min(820px, 100%);
+  margin: 0 auto;
+}
+
+.whynex-title-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 18px rgba(169, 221, 245, 0.14));
+  transition: filter 0.8s ease;
+}
+
+.whynex-title-svg.is-glowing {
+  filter: drop-shadow(0 0 28px rgba(116, 144, 200, 0.34)) drop-shadow(0 0 12px rgba(169, 221, 245, 0.2));
+}
+
+.whynex-svg-outline,
+.whynex-svg-fill,
+.whynex-svg-sweep {
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 132px;
+  font-weight: 900;
+  letter-spacing: 8px;
+}
+
+.whynex-svg-outline {
+  fill: transparent;
+  stroke: url(#whynexOutlineGrad);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+}
+
+.whynex-svg-fill .wf-char {
+  fill-opacity: 0;
+}
+
+/* Subtle Baby Blue typing caret */
+#whynex-caret {
+  fill: #A9DDF5;
+  opacity: 0;
+}
+
+/* Subtle blue light sweep overlay text (animates after typing finishes) */
+.whynex-svg-sweep {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.whynex-title-svg.is-glowing .whynex-svg-sweep {
+  opacity: 1;
+}
+
+/* Tagline: Flowing with the Future */
+#whynex-showcase p.whynex-tagline {
+  margin: 18px auto 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2.1vw, 1.45rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: #CFE9F7;
+  text-shadow: 0 0 20px rgba(116, 144, 200, 0.25);
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* ── Tablet & Mobile Responsiveness ── */
+@media (max-width: 1024px) {
+  #whynex-showcase.solutions-banner {
+    min-height: 300px;
+    padding: 68px 20px;
+  }
+
+  .whynex-svg-wrap {
+    width: min(640px, 100%);
+  }
+}
+
+@media (max-width: 768px) {
+  #whynex-showcase.solutions-banner {
+    min-height: 240px;
+    padding: 52px 16px;
+  }
+
+  .whynex-svg-wrap {
+    width: min(440px, 100%);
+  }
+
+  #whynex-showcase p.whynex-tagline {
+    margin-top: 12px;
+    font-size: clamp(0.9rem, 3.8vw, 1.1rem);
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ── Accessibility: Reduced Motion ── */
+@media (prefers-reduced-motion: reduce) {
+  .whynex-svg-outline {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .whynex-svg-fill .wf-char {
+    fill-opacity: 1 !important;
+  }
+
+  #whynex-caret {
+    display: none !important;
+  }
+
+  .whynex-svg-sweep {
+    opacity: 0 !important;
+  }
+
+  #whynex-showcase p.whynex-tagline {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

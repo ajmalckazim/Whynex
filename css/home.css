@@ -773,16 +773,8 @@
     }
 
     .solutions-banner::before {
-      position: absolute;
-      z-index: -1;
-      top: 48%;
-      right: 0;
-      left: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(174, 196, 235, 0.55), transparent);
-      background-size: 200% 100%;
-      animation: bannerSheen 8s ease-in-out infinite;
-      content: '';
+      display: none !important;
+      content: none !important;
     }
 
     .solutions-banner-content {

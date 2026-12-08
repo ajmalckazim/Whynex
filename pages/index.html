@@ -52,6 +52,8 @@
   <link rel="stylesheet" href="../css/responsive-fixes.css">
   <link rel="stylesheet" href="../css/faq.css">
   <link rel="stylesheet" href="../css/premium.css">
+  <link rel="stylesheet" href="../css/hero-3d.css">
+  <link rel="stylesheet" href="../css/kinetic-banner.css">
   <!-- FAQPage Structured Data -->
   <script type="application/ld+json">
   {
@@ -651,6 +653,8 @@
         </div>
 
         <div class="hero-right" aria-hidden="true">
+          <div class="hero-3d-glow" aria-hidden="true"></div>
+          <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
           <img loading="eager" class="hero-static-image" src="../images/hero-static.webp" alt="WHYNEX Hero Illustration">
         </div>
       </div>
@@ -662,10 +666,45 @@
     </div>
   </section>
 
-  <section class="solutions-banner" aria-labelledby="solutions-banner-title">
+  <section class="solutions-banner" id="whynex-showcase" aria-labelledby="solutions-banner-title">
     <div class="solutions-banner-content">
-      <h2 id="solutions-banner-title">WHYNEX</h2>
-      <p>- Flowing with the Future -</p>
+      <h2 id="solutions-banner-title" class="whynex-sr-heading">WHYNEX</h2>
+      <div class="whynex-svg-wrap" aria-hidden="true">
+        <svg id="whynex-title-svg" class="whynex-title-svg" viewBox="0 0 900 180" role="img" aria-label="WHYNEX">
+          <defs>
+            <linearGradient id="whynexOutlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#A9DDF5" />
+              <stop offset="50%" stop-color="#7490C8" />
+              <stop offset="100%" stop-color="#A9DDF5" />
+            </linearGradient>
+            <linearGradient id="whynexFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#D8EEFA" />
+              <stop offset="45%" stop-color="#A9DDF5" />
+              <stop offset="100%" stop-color="#7490C8" />
+            </linearGradient>
+            <linearGradient id="whynexSweepGrad" x1="-45%" y1="0%" x2="5%" y2="15%">
+              <stop id="whynex-sweep-g1" offset="0%" stop-color="#ffffff" stop-opacity="0" />
+              <stop offset="50%" stop-color="#E6F5FC" stop-opacity="0.72" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Phase 1: Smooth outline border written like a line -->
+          <text id="whynex-outline-text" class="whynex-svg-outline" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle">WHYNEX</text>
+
+          <!-- Phase 2: Letter-by-letter typing reveal in Baby Blue & Light Blue -->
+          <text id="whynex-fill-text" class="whynex-svg-fill" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="url(#whynexFillGrad)">
+            <tspan class="wf-char">W</tspan><tspan class="wf-char">H</tspan><tspan class="wf-char">Y</tspan><tspan class="wf-char">N</tspan><tspan class="wf-char">E</tspan><tspan class="wf-char">X</tspan>
+          </text>
+
+          <!-- Minimal typing caret -->
+          <rect id="whynex-caret" x="0" y="24" width="4" height="106" rx="1" />
+
+          <!-- Phase 3: Subtle Baby Blue light sweep across filled text -->
+          <text class="whynex-svg-sweep" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="url(#whynexSweepGrad)">WHYNEX</text>
+        </svg>
+      </div>
+      <p class="whynex-tagline" id="whynex-tagline">Flowing with the Future</p>
     </div>
   </section>
 
@@ -1804,6 +1843,11 @@
   
   <script defer src="../js/faq.js"></script>
   <script defer src="../js/premium.js"></script>
+  <script defer src="../js/vendor/three.min.js"></script>
+  <script defer src="../js/vendor/gsap.min.js"></script>
+  <script defer src="../js/vendor/ScrollTrigger.min.js"></script>
+  <script defer src="../js/hero-3d.js"></script>
+  <script defer src="../js/kinetic-banner.js"></script>
 </body>
 
 </html>

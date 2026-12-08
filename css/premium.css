@@ -65,8 +65,7 @@ body {
 ::-webkit-scrollbar-thumb:hover { background: #7490C8; }
 
 /* ══════════════════════════════════
-   4. SMOOTH LUXURY PRELOADER
-   (Reference: WHYNEX smooth loader)
+   4. MINIMAL BABY BLUE PRELOADER
    ══════════════════════════════════ */
 #px-preloader {
   position: fixed;
@@ -74,137 +73,70 @@ body {
   width: 100vw;
   height: 100vh;
   z-index: 9999999;
-  background: radial-gradient(ellipse at 50% 50%, #202e44 0%, #131b29 55%, #080d15 100%);
+  background: #0B0F15;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
   user-select: none;
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.85s;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s;
 }
 
 #px-preloader.loaded {
   opacity: 0;
-  transform: scale(1.02);
   visibility: hidden;
   pointer-events: none;
 }
 
-/* Subtle horizon line cutting through the center */
-.px-loader-horizon {
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(116, 144, 200, 0.1) 15%, rgba(116, 144, 200, 0.35) 50%, rgba(116, 144, 200, 0.1) 85%, transparent 100%);
-  transform: translateY(-50%);
-  pointer-events: none;
-}
-
-/* Glowing orbital node on the right of the horizon line */
-.px-loader-node {
-  position: absolute;
-  top: 50%;
-  right: 18%;
-  width: 14px;
-  height: 14px;
-  transform: translate(50%, -50%);
-  border: 1px solid rgba(116, 144, 200, 0.4);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  animation: nodePulse 3s ease-in-out infinite;
-}
-.px-loader-node::after {
-  content: '';
-  width: 4px;
-  height: 4px;
-  background: #7490C8;
-  border-radius: 50%;
-  box-shadow: 0 0 12px 2px rgba(116, 144, 200, 0.8);
-}
-@keyframes nodePulse {
-  0%, 100% { transform: translate(50%, -50%) scale(1); opacity: 0.6; }
-  50%       { transform: translate(50%, -50%) scale(1.4); opacity: 1; }
-}
-
-/* Content Container */
 .px-loader-content {
   position: relative;
-  z-index: 2;
   text-align: center;
   padding: 0 20px;
-  animation: loaderContentIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* Title: WHYNEX */
 .px-loader-title {
   font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(2.8rem, 7vw, 4.8rem);
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  color: #ffffff;
+  font-size: clamp(2.6rem, 7vw, 4.6rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
   margin: 0;
-  line-height: 1.1;
-  text-shadow: 0 4px 30px rgba(116, 144, 200, 0.3), 0 0 50px rgba(116, 144, 200, 0.15);
-  animation: titleGlow 4s ease-in-out infinite alternate;
+  line-height: 1.08;
+  display: inline-flex;
+  filter: drop-shadow(0 0 18px rgba(116, 144, 200, 0.25));
 }
 
-/* Subtitle: — Flowing with the Future — */
+.px-loader-char {
+  display: inline-block;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #A9DDF5;
+  background: linear-gradient(120deg, #D8EEFA 0%, #A9DDF5 45%, #7490C8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  animation: pxCharType 0.22s ease forwards;
+  animation-delay: calc(var(--i, 0) * 85ms);
+}
+
+@keyframes pxCharType {
+  0%   { opacity: 0; -webkit-text-fill-color: transparent; }
+  45%  { opacity: 1; -webkit-text-fill-color: transparent; }
+  100% { opacity: 1; -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0.5px rgba(169, 221, 245, 0.4); }
+}
+
 .px-loader-sub {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  color: #AABBC2;
+  font-size: clamp(0.88rem, 1.8vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.16em;
   margin-top: 14px;
-  text-transform: uppercase;
-  opacity: 0.85;
+  color: #CFE9F7;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: pxSubFade 0.6s ease 0.48s forwards;
 }
 
-/* Sleek hairline progress bar */
-.px-loader-bar {
-  width: 140px;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.08);
-  margin: 24px auto 0;
-  overflow: hidden;
-  border-radius: 9999px;
-}
-.px-loader-bar-inner {
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, #7490C8, #ffffff, #7490C8);
-  border-radius: 9999px;
-  animation: smoothProgress 1.4s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-}
-
-@keyframes loaderContentIn {
-  0% {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes titleGlow {
-  0% {
-    text-shadow: 0 4px 20px rgba(116, 144, 200, 0.25);
-  }
-  100% {
-    text-shadow: 0 4px 40px rgba(116, 144, 200, 0.5), 0 0 60px rgba(116, 144, 200, 0.25);
-  }
-}
-
-@keyframes smoothProgress {
-  0%   { width: 0%; }
-  60%  { width: 75%; }
-  100% { width: 100%; }
+@keyframes pxSubFade {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ══════════════════════════════════
@@ -789,45 +721,7 @@ body {
 }
 .faq-item.active .faq-q { color: var(--baby-blue) !important; }
 
-/* ══════════════════════════════════
-   22. CUSTOM CURSOR (DESKTOP ONLY)
-   ══════════════════════════════════ */
-@media (hover: hover) and (pointer: fine) {
-  .px-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 8px;
-    height: 8px;
-    background: #7490C8;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 999997;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s ease, background 0.2s ease;
-    will-change: transform, left, top;
-  }
-  .px-cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid rgba(116,144,200,0.5);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 999996;
-    transform: translate(-50%, -50%);
-    transition: transform 0.08s linear, width 0.2s ease, height 0.2s ease, border-color 0.2s ease;
-    will-change: transform, left, top;
-  }
-  .px-cursor.hovered { transform: translate(-50%, -50%) scale(2.5); background: #2A4D77; }
-  .px-cursor-ring.hovered {
-    width: 56px;
-    height: 56px;
-    border-color: rgba(116,144,200,0.8);
-  }
-}
+/* Native cursor preserved — no circular follower */
 
 /* ══════════════════════════════════
    23. PROCESS STEPS (enhanced)
